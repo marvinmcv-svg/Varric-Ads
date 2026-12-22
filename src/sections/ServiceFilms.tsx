@@ -40,12 +40,12 @@ function Film({ s, onActive }: { s: Service; onActive: () => void }) {
   }, [onActive]);
   return (
     <article ref={box} id={`film-${s.id}`} aria-label={s.name} className="scroll-mt-[10svh]">
-      <div className="relative -mx-[clamp(1.25rem,5vw,4rem)] bg-ink-3 lg:mx-0">
+      <div className="-mx-[clamp(1.25rem,5vw,4rem)] bg-ink-3 lg:mx-0">
         <video ref={video} src={`/media/films/${s.id}.mp4`} poster={`/media/films/${s.id}.jpg`} muted loop playsInline preload="none"
           aria-label={s.alt} className="block aspect-[4/5] w-full" />
-        <FilmControls film={film} title={s.name} className="absolute right-3 top-3" />
       </div>
-      <div className="pb-2 pt-5 lg:hidden"><h3 className="h3 text-[2.6rem]">{s.name}.</h3><Copy s={s} className="mt-3" /></div>
+      <FilmControls film={film} title={s.name} className="-ml-1 mt-3 lg:ml-0" />
+      <div className="pb-2 pt-4 lg:hidden"><h3 className="h3 text-[2.6rem]">{s.name}.</h3><Copy s={s} className="mt-3" /></div>
     </article>
   );
 }
@@ -59,7 +59,7 @@ export default function ServiceFilms() {
   };
   return (
     <section aria-labelledby="films-title" data-sticky-hide className="section bg-ink">
-      <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,1fr)_min(36rem,64svh)] lg:gap-16">
+      <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,1fr)_min(36rem,60svh)] lg:gap-16">
         <div>
           <div className="lg:sticky lg:top-[12svh]">
             <h2 id="films-title" className="h2 max-w-[14ch]">Esto hacemos con tu <em>plata.</em></h2>

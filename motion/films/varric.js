@@ -119,14 +119,14 @@ export async function make({ W, H, portrait: P }) {
     row(0.05, () => { text(c, "Nuevo anuncio", K.col, K.ty, { size: 54, weight: 700, ls: -1.4 }); text(c, "Facebook, Instagram y TikTok", K.col, K.ty + 44, { size: 25, weight: 500, color: "#7a7263" }); });
     const by = K.slot[1];
     row(0.11, () => { rr(c, K.col, by - 58, K.cw, 116, 26); c.fillStyle = "#f3eee4"; c.fill(); c.setLineDash([7, 8]); c.lineWidth = 3; c.strokeStyle = "#b9ad94"; c.globalAlpha *= 1 - seg(t, 3.95, 4.02); c.beginPath(); c.arc(K.slot[0] + 6, by, 35, 0, 7); c.stroke(); c.setLineDash([]); });
-    row(0.13, () => { text(c, "Presupuesto", K.col + 100, by + 10, { size: 30, weight: 600 }); const on = land > 0, b = on ? 1 + 0.35 * Math.exp(-land * 8) : 1; c.save(); c.translate(K.col + K.cw - 34, by + 21); c.scale(b, b); text(c, on ? "$1" : "$0", 0, 0, { size: 66, font: BEBAS, weight: 400, align: "right", color: on ? "#a97d12" : "#b9ad94" }); c.restore(); });
+    row(0.13, () => { text(c, "Presupuesto", K.col + 100, by + 10, { size: 30, weight: 600 }); const on = land > 0, b = on ? 1 + 0.35 * Math.exp(-land * 8) * smooth(clamp(land / 0.06)) : 1; c.save(); c.translate(K.col + K.cw - 34, by + 21); c.scale(b, b); text(c, on ? "$1" : "$0", 0, 0, { size: 66, font: BEBAS, weight: 400, align: "right", color: on ? "#a97d12" : "#b9ad94" }); c.restore(); });
     if (!P || true) row(0.17, () => { text(c, "Objetivo", K.col, by + 118, { size: 26, weight: 500, color: "#7a7263" }); text(c, "Ventas por WhatsApp", K.col + K.cw, by + 118, { size: 26, weight: 700, align: "right" }); });
     row(0.21, () => { const [bx, y, bw, bh] = btn, hv = seg(t, 4.72, 4.85); c.save(); c.translate(bx + bw / 2, y + bh / 2); c.scale(1 - press * 0.045 + hv * 0.012, 1 - press * 0.045 + hv * 0.012); c.translate(-bw / 2, -bh / 2); rr(c, 0, 0, bw, bh, 52); c.fillStyle = mix(C.ink, "#2b251b", hv); c.fill(); text(c, "Publicar", bw / 2, bh / 2 + 12, { size: 34, weight: 700, color: C.bone, align: "center" }); c.restore(); });
     if (land > 0) ticks(c, K.slot[0] + 6, by, land, 62, C.gold, 12, 5);
     c.restore();
     if (t < 3.99) { c.save(); heroCoin(c, t, j); c.restore(); }
     else { // coin seated in its slot, moving with the card
-      only(hero); const q = (x, y) => [cx + (x - cx) * push, cy + bump + (y - cy) * push], [hx, hy] = q(K.slot[0] + 6, by); hero.scale.setScalar(35 * push * (1 + 0.18 * Math.exp(-land * 10))); hero.position.set(g.sx(hx), g.sy(hy), 60); hero.rotation.set(0, Math.exp(-land * 3) * Math.sin(land * 13) * 0.9, 0);
+      only(hero); const q = (x, y) => [cx + (x - cx) * push, cy + bump + (y - cy) * push], [hx, hy] = q(K.slot[0] + 6, by); hero.scale.setScalar(35 * push * (1 + 0.18 * Math.exp(-land * 10) * smooth(clamp(land / 0.06)))); hero.position.set(g.sx(hx), g.sy(hy), 60); hero.rotation.set(0, Math.exp(-land * 3) * Math.sin(land * 13) * 0.9, 0);
       c.drawImage(g.render(j[0], j[1]), 0, 0, W, H);
     }
     const m = E.inOutCubic(seg(t, 4.12, 4.82)), q = [cx + (bc[0] - cx) * push, cy + (bc[1] - cy) * push], sx = P ? 1000 : 1720, sy = P ? 1840 : 1130;
@@ -162,7 +162,7 @@ export async function make({ W, H, portrait: P }) {
     }
     // counter
     const na = seg(t, 7.35, 7.75) * (1 - seg(t, 9.95, 10.2)); if (na > 0) {
-      const cnt = countAt(tf), kick = 1 + 0.07 * Math.exp(-Math.max(0, t - 9.5) * 7) * (t > 9.5 ? 1 : 0), q = L.num;
+      const cnt = countAt(tf), kick = 1 + 0.07 * Math.exp(-Math.max(0, t - 9.5) * 7) * smooth(seg(t, 9.5, 9.56)), q = L.num;
       c.save(); c.globalAlpha = na; c.translate(q.x, q.y + (1 - E.outCubic(seg(t, 7.35, 7.9))) * 90 - E.inCubic(seg(t, 9.95, 10.2)) * 60); c.scale(kick, kick); text(c, fmt(cnt), 0, 0, { size: q.s, font: BEBAS, weight: 400, color: C.bone, align: q.al });
       const a2 = E.outCubic(seg(t, 7.7, 8.1)); c.globalAlpha *= a2; const fs = P ? 46 : 42; text(c, "conversaciones de WhatsApp", q.al === "center" ? 0 : 6, fs * 1.75, { size: fs, weight: 700, color: C.bone, align: q.al }); text(c, "Caso LIONS, a Bs 1,40 cada una", q.al === "center" ? 0 : 6, fs * 3.1, { size: fs * 0.76, weight: 500, color: C.goldHi, align: q.al }); c.restore();
     }

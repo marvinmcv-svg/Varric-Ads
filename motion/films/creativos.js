@@ -30,7 +30,7 @@ export async function make({ W, H }) {
       const o1 = E.inCubic(seg(t, 1.42, 1.6)); if (t < 1.62) { c.save(); c.globalAlpha = 1 - o1; c.translate(0, -o1 * 120); kinetic(c, "DE FOTO", cx, 268, { size: 270, t: t - 0.1, align: "center" }); c.restore(); }
       if (t > 1.52) { c.save(); c.translate(0, -out * 700); kinetic(c, "A VIDEO.", cx, 268, { size: 270, t: t - 1.54, align: "center" }); c.restore(); }
     }
-    if (t > 4.4) { const tt = t - 4.45, n = Math.round(lerp(5, 56, E.inOutCubic(seg(tf, 4.6, 5.4)))), k = spring(tt, 1.8, 0.6), z = 1 + 0.1 * Math.exp(-Math.max(0, t - 5.4) * 7) * (t > 5.4) + 0.03 * seg(t, 5.4, 6.6); c.save(); c.translate(cx, 640 + (1 - k) * 700); c.scale(z, z); text(c, String(n), 0, 250, { size: 960, font: BEBAS, weight: 400, align: "center", color: C.ink }); c.restore();
+    if (t > 4.4) { const tt = t - 4.45, n = Math.round(lerp(5, 56, E.inOutCubic(seg(tf, 4.6, 5.4)))), k = spring(tt, 1.8, 0.6), z = 1 + 0.1 * Math.exp(-Math.max(0, t - 5.4) * 7) * E.inOutCubic(seg(t, 5.4, 5.46)) + 0.03 * seg(t, 5.4, 6.6); c.save(); c.translate(cx, 640 + (1 - k) * 700); c.scale(z, z); text(c, String(n), 0, 250, { size: 960, font: BEBAS, weight: 400, align: "center", color: C.ink }); c.restore();
       kinetic(c, "VENTAS POR DÍA.", cx, 1050, { size: 172, t: t - 5.0, align: "center", stagger: 0.03 }); const q = E.outCubic(seg(t, 5.35, 5.75)); c.save(); c.globalAlpha = q; text(c, "Antes: 5. Caso LIONS, ropa y streetwear.", cx, 1125 + (1 - q) * 20, { size: 36, weight: 600, align: "center" }); c.restore(); if (t > 5.4) ticks(c, cx, 560, t - 5.4, 520, C.ink, 18, 10); }
     footer(c, W, H, "Creativos", t, false, t > 1.6); shutter(c, W, H, t, 6.45, [C.ink, C.goldHi, C.cream]);
   };
