@@ -7,8 +7,6 @@ export const FOCAL: Record<string, string> = {
   "/media/cases/ortiz-2.jpg": "74% 38%",
   "/media/equipo.jpg": "62% 41%",
   "/media/equipo.mp4": "62% 41%",
-  "/media/home/hero.jpg": "53% 18%",
-  "/media/home/hero.mp4": "53% 18%",
   "/media/home/loop-cecilia.jpg": "20% 51%",
   "/media/home/loop-diego.jpg": "53% 41%",
   "/media/home/loop-estudio.jpg": "59% 40%",

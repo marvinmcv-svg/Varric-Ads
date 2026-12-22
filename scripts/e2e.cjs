@@ -63,6 +63,22 @@ async function pages(browser) {
   }
 }
 
+async function hero(browser) {
+  console.log("\nHero film");
+  for (const [name, vp] of Object.entries(VIEWPORTS)) {
+    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch });
+    const page = await ctx.newPage(); await page.goto(base + "/", { waitUntil: "load" }); await page.waitForTimeout(3000);
+    const s = await page.evaluate(() => { const v = document.querySelector("#top video"), cta = document.querySelector('#top a[href="/auditoria"]').getBoundingClientRect();
+      return { src: v.currentSrc.split("/").pop(), playing: !v.paused && v.currentTime > 0, muted: v.muted, tone: document.documentElement.dataset.tone, cta: cta.bottom <= innerHeight }; });
+    check(s.src === (name === "mobile" ? "varric-tall.mp4" : "varric-wide.mp4") && s.playing && s.muted && s.tone && s.cta, `${name}: right cut plays muted, tone follows, CTA above the fold`, JSON.stringify(s));
+    await ctx.close();
+  }
+  const ctx = await browser.newContext({ viewport: VIEWPORTS.desktop, reducedMotion: "reduce" });
+  const page = await ctx.newPage(); await page.goto(base + "/", { waitUntil: "load" }); await page.waitForTimeout(1500);
+  check(await page.evaluate(() => [...document.querySelectorAll("#top video, #films-title ~ * video")].every((v) => v.paused)), "reduced motion: films stay still");
+  await ctx.close();
+}
+
 async function navigation(browser) {
   console.log("\nNavigation");
   const page = await browser.newPage({ viewport: VIEWPORTS.desktop });
@@ -175,6 +191,7 @@ async function launch() {
     await launch();
     await api();
     await media(browser);
+    await hero(browser);
     await navigation(browser);
     await pages(browser);
   } finally { await browser.close(); }
