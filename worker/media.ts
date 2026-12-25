@@ -26,9 +26,13 @@ function sliceStream(body: ReadableStream<Uint8Array>, start: number, length: nu
   }));
 }
 
-/** Cache key: the bare URL (no query, no Range) so every range of one file shares one entry. */
+/**
+ * Cache key: the bare URL (no caller query, no Range) so every range of one file shares one entry.
+ * Bump CACHE_VERSION to abandon everything stored before.
+ */
+const CACHE_VERSION = "2";
 function cacheKey(req: Request): Request {
-  const u = new URL(req.url); u.search = ""; u.hash = "";
+  const u = new URL(req.url); u.search = `?v=${CACHE_VERSION}`; u.hash = "";
   return new Request(u.toString(), { method: "GET" });
 }
 
@@ -51,6 +55,12 @@ export async function serveMedia(req: Request, env: Env, ctx: ExecutionContext):
   const plain = new Request(key.url, { method: "GET", headers: { accept: req.headers.get("accept") ?? "*/*" } });
   let res = await env.ASSETS.fetch(plain);
   if (!res.ok) return res;
+  // A missing file comes back as the SPA shell with a 200. Never serve or cache that as media:
+  // one request during a rollout would otherwise pin HTML in place of a video for a week.
+  if ((res.headers.get("content-type") ?? "").includes("text/html")) {
+    res.body?.cancel();
+    return new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+  }
   let size = Number(res.headers.get("content-length") ?? NaN);
   if (!Number.isFinite(size) && res.body) {
     // No length advertised (e.g. compressed/chunked): buffer once so we can slice exactly and cache it.
