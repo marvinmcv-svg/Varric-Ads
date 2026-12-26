@@ -58,6 +58,11 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
   const res = await env.ASSETS.fetch(req);
   // Hashed build output never changes: cache it for a year.
   if (url.pathname.startsWith("/assets/") && res.ok) {
+    // Missing file: the SPA shell must not be cached for a year as a script.
+    if ((res.headers.get("content-type") ?? "").includes("text/html")) {
+      res.body?.cancel();
+      return new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+    }
     const h = new Headers(res.headers); h.set("cache-control", "public, max-age=31536000, immutable");
     return new Response(res.body, { status: res.status, headers: h });
   }

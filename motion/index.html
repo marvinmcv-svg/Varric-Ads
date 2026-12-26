@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Varric motion</title><body style="margin:0;background:#222">
+<script type="module">
+import "@fontsource/bebas-neue"; import "@fontsource-variable/montserrat";
+import { stage } from "./lib/stage.js";
+const q = new URLSearchParams(location.search), name = q.get("film") ?? "varric", [W, H] = (q.get("size") ?? "1920x1080").split("x").map(Number), fps = +(q.get("fps") ?? 60);
+const films = import.meta.glob("./films/*.js"); const film = await films[`./films/${name}.js`]();
+const st = await stage({ film, W, H, fps });
+window.meta = { dur: film.dur, events: film.events, music: film.music };
+window.renderTo = async (f, url, o) => { const r = st.frame(f, o); await fetch(url, { method: "POST", body: r.buf }); return [r.n, r.ms]; };
+window.still = (t, n = 4) => { const r = st.frame(Math.round(t * fps), { min: n, max: 8 }); st.show(r.buf); return [r.n, Math.round(r.ms)]; };
+window.ready = true;
+</script>

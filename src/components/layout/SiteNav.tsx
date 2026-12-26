@@ -151,11 +151,11 @@ export default function SiteNav() {
       </a>
 
       <div ref={bar} className={`relative z-[2] border-b transition-[background-color,border-color] duration-500 ${
-        solid ? "border-line bg-ink" : "border-transparent bg-transparent"}`}>
+        solid ? "border-line bg-ink" : `border-transparent bg-transparent ${open ? "" : "nav-clear"}`}`}>
         {/* legibility scrim over footage heroes (fades out once the bar is solid) */}
-        <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 h-[140%] bg-gradient-to-b from-ink/70 to-transparent transition-opacity duration-500 ${solid || open ? "opacity-0" : "opacity-100"}`} />
+        <div aria-hidden="true" className={`nav-scrim pointer-events-none absolute inset-x-0 top-0 h-[140%] bg-gradient-to-b from-ink/70 to-transparent transition-opacity duration-500 ${solid || open ? "opacity-0" : "opacity-100"}`} />
         <nav aria-label="Principal" className="relative mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 md:h-20 md:px-10">
-          <Link to="/" aria-label={`${brand.name} — inicio`} className="flex min-h-11 items-center" data-cursor="hover">
+          <Link to="/" aria-label={`${brand.name} — inicio`} className="nav-logo flex min-h-11 items-center" data-cursor="hover">
             <Wordmark className="text-[1rem] md:text-[1.1rem]" />
           </Link>
 
@@ -183,7 +183,7 @@ export default function SiteNav() {
             </Link>
             <button ref={toggleBtn} type="button" onClick={() => setOpen((v) => !v)}
               aria-expanded={open} aria-controls="menu-principal"
-              className="group inline-flex h-11 items-center gap-3 rounded-full border border-bone/20 bg-ink/30 pl-4 pr-3.5 text-[0.78rem] font-semibold uppercase tracking-[0.1em] text-bone transition-colors hover:border-gold">
+              className="nav-toggle group inline-flex h-11 items-center gap-3 rounded-full border border-bone/20 bg-ink/30 pl-4 pr-3.5 text-[0.78rem] font-semibold uppercase tracking-[0.1em] text-bone transition-colors hover:border-gold">
               <span aria-hidden="true" className="grid h-4 overflow-hidden leading-4">
                 <span className={`[grid-area:1/1] transition-transform duration-500 ease-[var(--ease-out-expo)] ${open ? "-translate-y-full" : ""}`}>Menú</span>
                 <span className={`[grid-area:1/1] transition-transform duration-500 ease-[var(--ease-out-expo)] ${open ? "" : "translate-y-full"}`}>Cerrar</span>
